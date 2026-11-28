@@ -19,7 +19,8 @@ Deno.serve(async (req: Request) => {
 
   // Supabase gateway JWT verification remains enabled. The user session is required.
   const apiKey = Deno.env.get("OPENAI_API_KEY");
-  if (!apiKey) return json({ error: "AI service is not configured. Add OPENAI_API_KEY as a server-side secret." }, 503);
+  const model = Deno.env.get("OPENAI_MODEL");
+  if (!apiKey || !model) return json({ error: "AI service is not configured. Add OPENAI_API_KEY and OPENAI_MODEL as server-side secrets." }, 503);
 
   let payload: { task?: string; input?: string; channel?: string };
   try { payload = await req.json(); } catch { return json({ error: "Invalid JSON body" }, 400); }
@@ -41,7 +42,7 @@ Deno.serve(async (req: Request) => {
     method: "POST",
     headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      model: Deno.env.get("OPENAI_MODEL") || "gpt-6",
+      model,
       instructions,
       input: `Task: ${task}\nChannel: ${channel}\nUser material:\n${input}`,
     }),
