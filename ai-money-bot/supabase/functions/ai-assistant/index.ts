@@ -48,14 +48,15 @@ Deno.serve(async (req: Request) => {
     }),
   });
 
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) return json({ error: "AI provider request failed", provider_status: response.status }, 502);
-
-  const output = (data.output || [])
-    .flatMap((item: any) => item.content || [])
-    .filter((item: any) => item.type === "output_text")
-    .map((item: any) => item.text)
-    .join("\n");
-
+  const raw = await response.text();
+  let data: any = {};
+  try { data = raw ? JSON.parse(raw) : {}; } catch { data = {}; }
+  if (!response.ok) {
+    const providerMessage = String(data?.error?.message || data?.message || "Unknown provider error").slice(0, 700);
+    const providerCode = String(data?.error?.code || data?.error?.type || "").slice(0, 100);
+    return json({ error: "AI provider request failed", provider_status: response.status, provider_code: providerCode || null, provider_message: providerMessage, hint: response.status === 401 ? "Check OPENAI_API_KEY." : response.status === 403 ? "Check API project permissions and model access." : response.status === 429 ? "Check API billing, quota, or rate limits." : response.status === 404 ? "Check OPENAI_MODEL; the model may be unavailable to this API project." : "Check the OpenAI API project and model configuration." }, 502);
+  }
+  const output = (data.output || []).flatMap((item: any) => item.content || []).filter((item: any) => item.type === "output_text").map((item: any) => item.text).join("\n");
+  if (!output) return json({ error: "The AI provider returned no text output." }, 502);
   return json({ ok: true, task, channel, output, review_required: true });
 });
