@@ -57,6 +57,140 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .modalbox{max-height:min(86vh,760px);overflow:auto}.detail-layout{display:grid;grid-template-columns: minmax(0, .9fr) 1.1fr;gap:20px;align-items:start}.detail-image{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:15px;background:#f1f5eb}.detail-copy h2{margin-top:8px}.detail-price{font-size:24px;font-weight:900;margin:12px 0}.detail-copy .primary{margin:6px 0 12px}.compare-table{width:100%;border-collapse:collapse;font-size:12px}.compare-table th,.compare-table td{padding:11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.compare-table th{background:#f7f9fb}.compare-remove{border:0;background:#fff0f0;color:#a12c2c;border-radius:8px;padding:7px 9px;font-weight:700;cursor:pointer}
 @media(max-width:620px){.compare-fab{right:12px;bottom:14px;padding:11px 14px}.detail-layout{grid-template-columns:1fr;gap:12px}.detail-image{max-height:230px;object-fit:contain}.modalbox{padding:18px}.cat{min-height:92px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* MUA SAM THONG MINH — storefront redesign */
+:root{--navy:#17263b;--ink:#182638;--muted:#697789;--green:#c8ef83;--green2:#a8dc5e;--line:#e8edf1;--paper:#f6f8f5;--shadow:0 12px 34px rgba(23,38,59,.08)}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+body{background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{width:min(1180px,calc(100% - 48px))}
+.topbar{background:#17263b;color:#e9f1f8;padding:8px 0}
+header{position:sticky;top:0;z-index:45;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom:1px solid #e8edf1;box-shadow:0 5px 20px rgba(23,38,59,.035)}
+.head{min-height:76px;height:auto;gap:22px}
+.brand{gap:11px;min-width:225px;text-decoration:none}
+.brandmark{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#d9f5a8,#a8d85f);color:#1b2c3d;box-shadow:0 6px 15px #a8d85f40;font-size:23px;font-weight:950}
+.brandname{font-size:13px;letter-spacing:.06em;line-height:1.25;color:#17263b;font-weight:900}
+.brandname small{font-size:9px;letter-spacing:.18em;color:#8793a1;margin-top:4px}
+.search{background:#f4f6f7;border:1px solid #e8edf1;border-radius:14px;min-height:46px}
+.search input{font-size:13px;padding:0 15px}
+.search button{border-radius:11px;margin:4px;width:38px}
+.iconbtn{border:1px solid #e8edf1;border-radius:12px;padding:10px 12px;background:#fff}
+.menu{gap:27px;padding:0 0 14px;font-size:12px;font-weight:750;color:#596779}
+.menu a{padding:5px 0;position:relative}
+.menu a:hover{color:#4d7d23}
+.hero{padding:34px 0 12px}
+.hero-panel{border-radius:28px;overflow:hidden;min-height:340px;grid-template-columns:1.12fr .88fr;background:linear-gradient(115deg,#17263b 0%,#203750 65%,#2c4850 100%);box-shadow:0 20px 50px rgba(23,38,59,.13);position:relative}
+.hero-panel:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff18;border-radius:50%;right:7%;top:-115px;pointer-events:none}
+.hero-copy{padding:54px 58px;position:relative;z-index:2}
+.eyebrow{color:#c9ee91;font-size:10px;letter-spacing:.19em;font-weight:900}
+.hero h1{font-size:clamp(34px,4.2vw,52px);line-height:1.09;letter-spacing:-.045em;color:#fff;max-width:600px;margin:17px 0}
+.hero-copy p{max-width:475px;color:#c4cfda;font-size:15px;line-height:1.8;margin-bottom:25px}
+.primary{background:#c8ef83;color:#1c2a3b;border-radius:12px;padding:14px 19px;font-size:13px;font-weight:900;box-shadow:0 8px 22px #c8ef8330}
+.primary:hover{background:#d8f6a5;transform:translateY(-1px)}
+.hero-art{min-height:300px;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#c8ef8322,transparent 57%)}
+.orbit{width:230px;height:230px;border:1px solid #d9f3b144;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 25px #ffffff08,0 0 0 50px #ffffff05}
+.bag{width:126px;height:126px;border-radius:36px;background:linear-gradient(145deg,#d8f6a5,#9bd44d);display:grid;place-items:center;color:#17263b;font-size:65px;box-shadow:0 24px 50px #050d1840;transform:rotate(-8deg)}
+.float{background:#fff;color:#27384a;border:1px solid #ffffff80;border-radius:12px;padding:10px 14px;font-size:11px;font-weight:850;box-shadow:0 12px 28px #0002}
+.f1{top:18%;right:7%}.f2{bottom:16%;left:4%}
+.section{padding:32px 0}
+.sectionhead{margin-bottom:19px;align-items:end}
+.sectionhead h2{font-size:25px;letter-spacing:-.035em;color:#17263b;margin:0 0 6px}
+.sectionhead p{font-size:13px;color:#778392;line-height:1.6}
+.categories{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.cat{background:#fff;border:1px solid #e8edf1;border-radius:17px;min-height:118px;padding:17px 10px;box-shadow:0 5px 18px #17263b08;transition:.2s}
+.cat:hover,.cat.active{border-color:#b7dc83;background:#f7fbed;transform:translateY(-2px)}
+.cat .emoji{font-size:27px;margin-bottom:9px}
+.cat b{font-size:12px;color:#23344a}
+.cat small{font-size:10px;color:#8793a1;margin-top:5px}
+#products{background:#fff;border-top:1px solid #edf0f1;border-bottom:1px solid #edf0f1}
+.products{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.product{background:#fff;border:1px solid #e8edf1;border-radius:20px;overflow:hidden;box-shadow:0 7px 24px rgba(23,38,59,.055);transition:transform .2s,box-shadow .2s}
+.product:hover{transform:translateY(-4px);box-shadow:0 15px 34px rgba(23,38,59,.11)}
+.product-img{height:220px;background:linear-gradient(145deg,#f5f8f1,#edf2f4);padding:14px}
+.product-img img{border-radius:12px;object-fit:contain}
+.product-info{padding:16px}
+.product h3{font-size:14px;line-height:1.45;color:#1c2b3e;min-height:41px}
+.desc{font-size:11px;line-height:1.65;color:#788595}
+.price{font-size:18px;color:#17263b;font-weight:950}
+.price-row{margin:12px 0}
+.product .buy{border-radius:11px;background:#17263b;color:#fff;padding:12px 13px;font-size:12px;font-weight:850}
+.product .buy:hover{background:#2b455f}
+.product .compare-add{bottom:13px;right:13px}
+.disclosure{background:#f6f8f5;border:1px solid #e8edf1;border-radius:12px;padding:13px 15px;color:#6d7b89;font-size:11px;line-height:1.7;margin-top:18px}
+.feature-strip{border:1px solid #e8edf1;border-radius:20px;background:#fff;box-shadow:0 6px 24px #17263b08;padding:24px}
+.feature{gap:13px}
+.feature .ico{width:42px;height:42px;border-radius:13px;background:#f1f8e8;display:grid;place-items:center}
+.guides{gap:15px}
+.guide{border:1px solid #e8edf1;border-radius:18px;background:#fff;padding:22px;box-shadow:0 6px 22px #17263b07}
+.guide h3{font-size:14px;color:#1e3045}
+.guide p{font-size:12px;line-height:1.75;color:#738091}
+.newsletter{border-radius:22px;background:#eaf3df;padding:27px 30px}
+.newsletter h2{color:#17263b}
+.newsletter input{border:1px solid #dce5d2;border-radius:11px;min-height:44px}
+.newsletter button{border-radius:11px;background:#17263b;color:#fff}
+footer{background:#17263b;color:#c7d1dc;padding:42px 0 22px}
+footer .brandname{color:#fff}
+footer .brandname small{color:#9aabba}
+footer .footgrid p,footer a{color:#b7c4d1;font-size:12px;line-height:2}
+footer h4{color:#fff;font-size:12px}
+footer .copyright{border-top:1px solid #ffffff1a;padding-top:18px;margin-top:24px;font-size:10px;color:#91a2b4}
+.modal{background:rgba(13,25,39,.68);backdrop-filter:blur(5px)}
+.modalbox{border-radius:22px;box-shadow:0 25px 80px #06111f50}
+.detail-image{background:#f4f7f2}
+.detail-copy h2{font-size:23px;line-height:1.35;color:#17263b}
+.detail-price{color:#17263b}
+.toast{border-radius:12px}
+.compare-fab{border-radius:14px;background:#17263b}
+@media(max-width:900px){.wrap{width:min(100% - 34px,760px)}.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-copy{padding:38px 32px}.hero-panel{grid-template-columns:1fr .8fr}.product-img{height:190px}}
+@media(max-width:620px){
+ .wrap{width:calc(100% - 28px)}
+ .topbar .wrap{font-size:10px}
+ .head{min-height:0;padding:12px 0 10px;gap:10px}
+ .brand{min-width:0;flex:1;gap:8px}.brandmark{width:36px;height:36px;border-radius:11px;font-size:20px}.brandname{font-size:11px}.brandname small{font-size:8px}
+ .head-actions{gap:6px}.iconbtn{padding:8px 9px;font-size:11px}
+ .search{order:3;flex-basis:100%;min-height:43px}
+ .menu{gap:22px;padding:0 0 11px;font-size:11px}
+ .hero{padding:18px 0 5px}
+ .hero-panel{display:flex;flex-direction:column;border-radius:21px;min-height:0}
+ .hero-copy{padding:28px 23px 8px}
+ .eyebrow{font-size:9px}
+ .hero h1{font-size:34px;line-height:1.1;margin:13px 0}
+ .hero-copy p{font-size:12px;line-height:1.7;margin-bottom:19px}
+ .primary{padding:12px 15px;font-size:12px}
+ .hero-art{min-height:170px;margin-top:-3px}
+ .orbit{width:130px;height:130px;box-shadow:0 0 0 15px #ffffff08,0 0 0 30px #ffffff05}
+ .bag{width:76px;height:76px;border-radius:24px;font-size:39px}
+ .float{font-size:9px;padding:8px 10px}.f1{top:12%;right:5%}.f2{bottom:12%;left:5%}
+ .section{padding:25px 0}
+ .sectionhead{margin-bottom:15px}
+ .sectionhead h2{font-size:20px}
+ .sectionhead p{font-size:11px}
+ .categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .cat{min-height:96px;padding:12px 5px;border-radius:14px}
+ .cat .emoji{font-size:23px;margin-bottom:7px}
+ .cat b{font-size:10px}.cat small{font-size:9px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .product{border-radius:15px}
+ .product-img{height:145px;padding:9px}
+ .product-info{padding:11px}
+ .product h3{font-size:11px;line-height:1.4;min-height:46px}
+ .desc{font-size:9px;line-height:1.5}
+ .price{font-size:14px}
+ .price-row{margin:9px 0}
+ .product .buy{font-size:10px;padding:10px 8px}
+ .product .compare-add{font-size:9px;right:8px;bottom:8px;padding:6px 7px}
+ .disclosure{font-size:10px;padding:11px}
+ .feature-strip{grid-template-columns:1fr;padding:16px;gap:15px}
+ .guides{grid-template-columns:1fr}.guide{padding:17px}
+ .newsletter{padding:21px;border-radius:17px}
+ .subscribe{display:flex;gap:8px}.subscribe input{min-width:0}
+ .footgrid{grid-template-columns:1fr 1fr;gap:18px}
+ .copyright{display:flex;flex-direction:column;gap:5px}
+ .detail-layout{grid-template-columns:1fr;gap:12px}
+ .detail-image{max-height:240px;object-fit:contain}
+ .modalbox{width:calc(100% - 22px);max-height:88vh;padding:16px;border-radius:18px}
+ .detail-copy h2{font-size:19px}
+}
+
 </style>
 </head>
 <body>
@@ -72,7 +206,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <main>
 <section class="hero" id="home"><div class="wrap"><div class="hero-panel">
  <div class="hero-copy"><div class="eyebrow" data-vi="MUA SẮM CÓ CHỌN LỌC" data-en="SMARTER WAY TO SHOP">MUA SẮM CÓ CHỌN LỌC</div><h1 data-vi="Mua sắm tốt hơn.<br>Sống thông minh hơn." data-en="Shop better.<br>Live smarter.">Mua sắm tốt hơn.<br>Sống thông minh hơn.</h1><p data-vi="Khám phá những sản phẩm hữu ích, xem gợi ý và so sánh lựa chọn trước khi quyết định mua." data-en="Discover useful products, explore recommendations and compare options before you buy.">Khám phá những sản phẩm hữu ích, xem gợi ý và so sánh lựa chọn trước khi quyết định mua.</p><a class="primary" href="#products" data-vi="Khám phá sản phẩm →" data-en="Explore products →">Khám phá sản phẩm →</a></div>
- <div class="hero-art"><div class="orbit"><div class="bag">M</div></div><div class="float f1" data-vi="✦ Gợi ý đáng chú ý" data-en="✦ Featured picks">✦ Gợi ý đáng chú ý</div><div class="float f2" data-vi="✓ Mua sắm có hiểu biết" data-en="✓ Shop with confidence">✓ Mua sắm có hiểu biết</div></div>
+ <div class="hero-art"><div class="orbit"><div class="bag">🛍️</div></div><div class="float f1" data-vi="✦ Gợi ý đáng chú ý" data-en="✦ Featured picks">✦ Gợi ý đáng chú ý</div><div class="float f2" data-vi="✓ Mua sắm có hiểu biết" data-en="✓ Shop with confidence">✓ Mua sắm có hiểu biết</div></div>
 </div></div></section>
 <section class="section" id="categories"><div class="wrap"><div class="sectionhead"><div><h2 data-vi="Khám phá danh mục" data-en="Explore categories">Khám phá danh mục</h2><p data-vi="Nhiều lựa chọn cho mọi nhu cầu trong cuộc sống." data-en="Ideas and finds for everyday needs.">Nhiều lựa chọn cho mọi nhu cầu trong cuộc sống.</p></div></div>
 <div class="categories" id="categoryList">
@@ -83,9 +217,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  <button class="cat" data-cat="fashion"><span class="emoji">👟</span><b data-vi="Thời trang" data-en="Fashion">Thời trang</b><small>Fashion</small></button>
  <button class="cat" data-cat="life"><span class="emoji">🌿</span><b data-vi="Đời sống" data-en="Lifestyle">Đời sống</b><small>Lifestyle</small></button>
 </div></div></section>
-<section class="section" id="products"><div class="wrap"><div class="sectionhead"><div><h2 data-vi="Sản phẩm đáng khám phá" data-en="Featured finds">Sản phẩm đáng khám phá</h2><p data-vi="Các ví dụ minh họa để trải nghiệm website." data-en="Demo items to preview the shopping experience.">Các ví dụ minh họa để trải nghiệm website.</p></div><a class="textlink" href="#guides" data-vi="Mẹo mua sắm →" data-en="Shopping tips →">Mẹo mua sắm →</a></div>
+<section class="section" id="products"><div class="wrap"><div class="sectionhead"><div><h2 data-vi="Sản phẩm đáng khám phá" data-en="Featured finds">Sản phẩm đáng khám phá</h2><p data-vi="Những lựa chọn hữu ích được tuyển chọn để bạn tham khảo." data-en="Useful finds selected to help you shop with confidence.">Các ví dụ minh họa để trải nghiệm website.</p></div><a class="textlink" href="#guides" data-vi="Mẹo mua sắm →" data-en="Shopping tips →">Mẹo mua sắm →</a></div>
 <div class="toolbar"><select id="sort"><option value="featured">Sắp xếp: Nổi bật</option><option value="low">Giá: Thấp đến cao</option><option value="high">Giá: Cao đến thấp</option><option value="name">Tên sản phẩm</option></select><select id="currency"><option value="VND">VND (₫)</option><option value="USD">USD ($)</option></select><span class="count" id="count"></span></div>
-<div class="products" id="productGrid"></div><p class="disclosure">Lưu ý: Sản phẩm và giá hiển thị hiện là dữ liệu minh họa, chưa phải ưu đãi hoặc giá bán thực tế. Website có thể nhận hoa hồng khi bạn mua qua liên kết tiếp thị liên kết; điều này không làm tăng giá bạn trả.</p>
+<div class="products" id="productGrid"></div><p class="disclosure">Lưu ý: Giá, phân loại và tình trạng hàng có thể thay đổi theo nhà bán. Vui lòng kiểm tra thông tin cuối cùng tại trang mua hàng. Website có thể nhận hoa hồng từ liên kết tiếp thị liên kết mà không làm tăng giá bạn trả.</p>
 </div></section>
 <section class="section"><div class="wrap"><div class="feature-strip">
  <div class="feature"><div class="ico">🔎</div><div><b>Tìm hiểu trước khi mua</b><p>Thông tin rõ ràng giúp bạn cân nhắc lựa chọn.</p></div></div>
@@ -97,7 +231,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 </div></section>
 <section class="wrap"><div class="newsletter"><div><h2 data-vi="Nhận gợi ý mua sắm hữu ích" data-en="Get useful shopping ideas">Nhận gợi ý mua sắm hữu ích</h2><p>Đăng ký nhận bản tin khi tính năng email được kết nối.</p></div><form class="subscribe" id="subscribe"><input type="email" required placeholder="Email của bạn"><button type="submit">Đăng ký</button></form></div></section>
 </main>
-<footer id="about"><div class="wrap"><div class="footgrid"><div><a class="brand" href="#"><div class="brandmark">M</div><div class="brandname">MUA SẮM THÔNG MINH<small>SMART SHOPPING</small></div></a><p>Gợi ý mua sắm đa ngành hàng cho người tiêu dùng Việt Nam và quốc tế. Chúng tôi hướng đến trải nghiệm minh bạch, hữu ích và dễ sử dụng.</p></div><div><h4 data-vi="Khám phá" data-en="Explore">Khám phá</h4><p><a href="#categories">Danh mục sản phẩm</a><br><a href="#products">Sản phẩm nổi bật</a><br><a href="#guides">Góc mua sắm</a></p></div><div><h4 data-vi="Thông tin" data-en="Information">Thông tin</h4><p><a href="#about">Về chúng tôi</a><br><a href="#" id="contactLink">Liên hệ</a><br><a href="#" id="policyLink">Chính sách liên kết</a><br><a href="./admin.html">Khu vực quản trị (bản thử nghiệm)</a></p></div></div><div class="copyright"><span>© 2026 MUA SẮM THÔNG MINH. All rights reserved.</span><span>Thông tin giá và sản phẩm cần được xác minh tại nhà bán hàng.</span></div></div></footer>
+<footer id="about"><div class="wrap"><div class="footgrid"><div><a class="brand" href="#"><div class="brandmark">M</div><div class="brandname">MUA SẮM THÔNG MINH<small>SMART SHOPPING</small></div></a><p>Gợi ý mua sắm đa ngành hàng cho người tiêu dùng Việt Nam và quốc tế. Chúng tôi hướng đến trải nghiệm minh bạch, hữu ích và dễ sử dụng.</p></div><div><h4 data-vi="Khám phá" data-en="Explore">Khám phá</h4><p><a href="#categories">Danh mục sản phẩm</a><br><a href="#products">Sản phẩm nổi bật</a><br><a href="#guides">Góc mua sắm</a></p></div><div><h4 data-vi="Thông tin" data-en="Information">Thông tin</h4><p><a href="#about">Về chúng tôi</a><br><a href="#" id="contactLink">Liên hệ</a><br><a href="#" id="policyLink">Chính sách liên kết</a><br><a href="./admin.html">Khu vực quản trị</a></p></div></div><div class="copyright"><span>© 2026 MUA SẮM THÔNG MINH. All rights reserved.</span><span>Thông tin giá và sản phẩm cần được xác minh tại nhà bán hàng.</span></div></div></footer>
 <div class="modal" id="modal"><div class="modalbox"><button class="close" id="closeModal" aria-label="Đóng">×</button><div id="modalContent"></div></div></div><button class="compare-fab" id="compareFab" type="button"><span id="compareLabel">So sánh</span> <b id="compareCount">0</b></button><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
