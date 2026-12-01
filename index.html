@@ -212,6 +212,22 @@ footer .copyright{border-top:1px solid #ffffff1a;padding-top:18px;margin-top:24p
  .product .compare-add{font-size:11px;padding:8px 10px}
 }
 
+
+/* Definitive product image flow fix: image stays in document flow */
+.product-img{height:auto!important;min-height:0!important;aspect-ratio:auto!important;display:block!important;position:relative!important;overflow:hidden;padding:0!important;line-height:0}
+.product-img>img{position:static!important;inset:auto!important;display:block!important;width:100%!important;height:auto!important;aspect-ratio:1/1;object-fit:contain!important;padding:12px!important;border-radius:14px!important;line-height:normal}
+.product-img>.tag,.product-img>.heart{position:absolute!important;line-height:normal;z-index:3}
+.product-info{display:flex!important;flex-direction:column!important;position:relative!important;min-width:0}
+.product-info h3{position:static!important;display:block!important;clear:both!important;min-height:0!important;height:auto!important;margin:0 0 10px!important;padding:0!important;line-height:1.5!important;overflow:visible!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.product-info .desc{min-height:0!important}
+.product-info .buy{margin-top:10px!important}
+.product .compare-add{position:static!important;align-self:flex-end!important;margin:9px 0 0!important}
+@media(max-width:900px){
+ .products{grid-template-columns:minmax(0,1fr)!important}
+ .product{width:100%!important;max-width:none!important}
+ .product-img>img{max-height:none!important}
+}
+
 </style>
 </head>
 <body>
