@@ -712,6 +712,34 @@ footer{background:#fff;border-top:1px solid #e9edf0;padding:40px 0 22px}
   }
 }
 
+
+/* Larger product photography — make product shots prominent */
+#productGrid .product .product-img{
+  height:350px!important;
+  min-height:350px!important;
+  flex-basis:350px!important;
+  padding:0!important;
+}
+#productGrid .product .product-gallery-slide{
+  padding:0!important;
+}
+#productGrid .product .product-gallery-slide img{
+  width:100%!important;
+  height:100%!important;
+  padding:0!important;
+  object-fit:contain!important;
+}
+#productGrid .product .product-placeholder{
+  min-height:100%;
+}
+@media(max-width:620px){
+  #productGrid .product .product-img{
+    height:320px!important;
+    min-height:320px!important;
+    flex-basis:320px!important;
+  }
+}
+
 </style>
 </head>
 <body>
