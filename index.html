@@ -591,6 +591,83 @@ footer{background:#fff;border-top:1px solid #e9edf0;padding:40px 0 22px}
  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
+
+/* Header/search fix for narrow iPhone screens */
+@media(max-width:620px){
+ header .head{
+  height:auto;
+  min-height:0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  column-gap:8px;
+  row-gap:10px;
+  padding:10px 0;
+ }
+ header .brand{
+  grid-column:1;
+  grid-row:1;
+  min-width:0;
+  max-width:100%;
+  gap:7px;
+ }
+ header .brandmark{width:35px;height:35px;flex:0 0 35px}
+ header .brandname{font-size:10px;white-space:nowrap;letter-spacing:-.35px}
+ header .brandname small{font-size:8px}
+ header .head-actions{
+  grid-column:2;
+  grid-row:1;
+  min-width:0;
+  gap:5px;
+  justify-self:end;
+ }
+ header .iconbtn{min-height:34px;padding:0 8px;font-size:10px;white-space:nowrap}
+ header .iconbtn span{display:none}
+ header .search{
+  grid-column:1/-1;
+  grid-row:2;
+  display:block;
+  position:relative;
+  width:100%;
+  min-width:0;
+  max-width:none;
+  flex:none;
+  order:initial;
+ }
+ header .search input{
+  display:block;
+  width:100%;
+  height:44px;
+  min-width:0;
+  border-radius:12px;
+  padding:0 48px 0 14px;
+  font-size:13px;
+  line-height:normal;
+  -webkit-appearance:none;
+ }
+ header .search input::placeholder{color:#8995a2;opacity:1}
+ header .search button{
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  right:5px;
+  top:5px;
+  border-radius:9px;
+  font-size:19px;
+ }
+ header .menu{
+  display:flex;
+  gap:18px;
+  overflow-x:auto;
+  white-space:nowrap;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  padding:0 0 10px;
+ }
+ header .menu::-webkit-scrollbar{display:none}
+}
+
 </style>
 </head>
 <body>
