@@ -718,6 +718,11 @@ footer{background:#fff;border-top:1px solid #e9edf0;padding:40px 0 22px}
 }
 
 
+/* Robust product gallery layout: each uploaded photo occupies its own full-width slide. */
+#productGrid .product .product-gallery-track{display:flex!important;width:100%!important;align-items:stretch!important}
+#productGrid .product .product-gallery-slide{display:flex!important;flex:0 0 100%!important;width:100%!important;min-width:100%!important;max-width:100%!important;overflow:hidden!important;align-items:center!important;justify-content:center!important}
+#productGrid .product .product-gallery-slide img{display:block!important;flex:0 0 100%!important;width:100%!important;min-width:0!important;max-width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
+#productGrid .product .product-gallery{overflow:hidden!important}
 /* Larger product photography — make product shots prominent */
 #productGrid .product .product-img{
   height:350px!important;
