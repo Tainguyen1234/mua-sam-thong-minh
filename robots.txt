@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://tainguyen1234.github.io/mua-sam-thong-minh/sitemap.txt
+Sitemap: https://tainguyen1234.github.io/mua-sam-thong-minh/sitemap.xml
